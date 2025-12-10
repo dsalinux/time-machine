@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Machine</title>
+    <link rel="stylesheet" href="css/timemachine.css">
+</head>
+
+<body>
+    <div class="time-circuits">
+        <!-- Destination Time -->
+        <div class="display-container">
+            <div class="label" style="background-color: #e00; color: #000; border-color: #500;">Destination Time</div>
+            <div class="display future">
+                <div class="element month" data-text="~~~">OCT</div>
+                <div class="element day" data-text="88">26</div>
+                <div class="element year" data-text="8888">2015</div>
+                <div class="ampm">
+                    <div class="am">
+                        <div class="text">AM</div>
+                        <div class="led active" data-text="AM"></div>
+                    </div>
+                    <div class="pm">
+                        <div class="text">PM</div>
+                        <div class="led" data-text="PM"></div>
+                    </div>
+                </div>
+                <div class="element hour" data-text="88">04</div>
+                <div class="separator">
+                    <div class="dot top"></div>
+                    <div class="dot bottom"></div>
+                </div>
+                <div class="element minute" data-text="88">29</div>
+            </div>
+        </div>
+
+        <!-- Present Time -->
+        <div class="display-container">
+            <div class="label" style="background-color: #0f0; color: #000; border-color: #050;">Present Time</div>
+            <div class="display present">
+                <div class="element month" data-text="~~~">OCT</div>
+                <div class="element day" data-text="88">26</div>
+                <div class="element year" data-text="8888">1985</div>
+                <div class="ampm">
+                    <div class="am">
+                        <div class="text">AM</div>
+                        <div class="led active" data-text="AM"></div>
+                    </div>
+                    <div class="pm">
+                        <div class="text">PM</div>
+                        <div class="led" data-text="PM"></div>
+                    </div>
+                </div>
+                <div class="element hour" data-text="88">01</div>
+                <div class="separator">
+                    <div class="dot top"></div>
+                    <div class="dot bottom"></div>
+                </div>
+                <div class="element minute" data-text="88">21</div>
+            </div>
+        </div>
+
+        <!-- Last Time Departed -->
+        <div class="display-container">
+            <div class="label" style="background-color: #f80; color: #000; border-color: #840;">Last Time Departed</div>
+            <div class="display last">
+                <div class="element month" data-text="~~~">NOV</div>
+                <div class="element day" data-text="88">12</div>
+                <div class="element year" data-text="8888">1955</div>
+                <div class="ampm">
+                    <div class="am">
+                        <div class="text">AM</div>
+                        <div class="led" data-text="AM"></div>
+                    </div>
+                    <div class="pm">
+                        <div class="text">PM</div>
+                        <div class="led active" data-text="PM"></div>
+                    </div>
+                </div>
+                <div class="element hour" data-text="88">06</div>
+                <div class="separator">
+                    <div class="dot top"></div>
+                    <div class="dot bottom"></div>
+                </div>
+                <div class="element minute" data-text="88">38</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="time-circuit-set-time">
+        <div class="led-indicators">
+            <div class="led led-on future"></div>
+            <div class="led led-on present"></div>
+            <div class="led led-on last"></div>
+            <div class="led set"></div>
+            <button class="set-time led"></button>
+        </div>
+        <div class="keyboard">
+            <button class="key" data-text="7"></button>
+            <button class="key" data-text="8"></button>
+            <button class="key" data-text="9"></button>
+            <button class="key" data-text="4"></button>
+            <button class="key" data-text="5"></button>
+            <button class="key" data-text="6"></button>
+            <button class="key" data-text="1"></button>
+            <button class="key" data-text="2"></button>
+            <button class="key" data-text="3"></button>
+            <button class="key" data-text="0"></button>
+        </div>
+    </div>
+
+    <!-- Optional: Script for functionality -->
+    <!-- <script src="js/main.js"></script> -->
+</body>
+
+</html>

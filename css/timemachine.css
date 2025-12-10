@@ -1,0 +1,302 @@
+@font-face {
+    font-family: 'deseg14modern';
+    src: url('../webfonts/DSEG14Modern-Regular.woff') format('woff');
+}
+
+@font-face {
+    font-family: 'deseg14classic';
+    src: url('../webfonts/DSEG14Classic-Regular.ttf') format('truetype');
+}
+
+:root {
+    /* --led-off-color removed from global scope to be specific per section */
+    --bg-color: #f4f4f4;
+    --text-color: #333;
+    --display-bg: #c3c3c3;
+    --element-bg: #111;
+}
+
+:root .present {
+    --led-on-color: #0f0;
+    --led-off-color: #00ff0025; /* Dark Green */
+}
+
+:root .last {
+    --led-on-color: #e00;
+    --led-off-color: #ee000025; /* Dark Red */
+}
+
+:root .future {
+    --led-on-color: #ff811a;
+    --led-off-color: #ff811a25; /* Dark Orange/Brown */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #1a1a1a; /* Darker background for better contrast */
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.time-circuits {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    background: #444;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+    border: 5px solid #222;
+}
+
+.display-container {
+    text-align: center;
+}
+
+.label {
+    display: block;
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: #000;
+    padding: 5px;
+    border: 1px solid #666;
+}
+
+.display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'deseg14modern', monospace;
+    font-size: 48px;
+    padding: 15px 25px;
+    background: var(--display-bg);
+    gap: 15px;
+    border: 2px solid #666;
+    border-radius: 4px;
+    position: relative;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+}
+
+.display .element {
+    padding: 15px;
+    background-color: var(--element-bg);
+    color: var(--led-on-color);
+    position: relative;
+    text-shadow: 0 0 5px var(--led-on-color), 0 0 15px var(--led-on-color);
+    border-radius: 6px;
+    box-shadow: inset 0 0 10px #000;
+    min-width: 80px; /* Ensure consistent width */
+    text-align: center;
+}
+
+.display .month { /* Fixed typo */
+    color: var(--led-on-color);
+    min-width: 120px;
+}
+
+/* Ghost text (background segments) */
+.display .element::before {
+    content: attr(data-text);
+    position: absolute;
+    color: var(--led-off-color); /* Use the off color */
+    top: 15px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    text-shadow: none;
+    opacity: 1; /* Controlled by color now */
+}
+
+.display .separator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 50px;
+    gap: 15px;
+    color: var(--led-on-color);
+}
+
+.display .separator .dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--led-on-color);
+    border-radius: 50%;
+    box-shadow: 0 0 5px var(--led-on-color), 0 0 10px var(--led-on-color);
+    animation: blink 1s infinite; /* Optional blinking */
+}
+
+/* Stop blinking for non-present times if desired, or keep it */
+.future .separator .dot, .last .separator .dot {
+    animation: none;
+}
+
+.ampm {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 70px;
+    gap: 8px;
+    margin: 0 10px;
+}
+
+.ampm > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.ampm .text {
+    color: #000; /* Changed to black for better readability on grey */
+    padding: 0 2px;
+}
+
+.ampm .led {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--led-off-color);
+}
+
+.ampm .led.active {
+    background-color: var(--led-on-color);
+    box-shadow: 0 0 5px var(--led-on-color), 0 0 10px var(--led-on-color);
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.time-circuit-set-time {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    padding: 20px;
+    background-color: #eed;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+    border: 5px solid #222;
+}
+.time-circuit-set-time .led-indicators {
+    display: grid;
+    grid-template-rows: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.time-circuit-set-time .led-indicators .led {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(240deg, var(--led-on-color) 10%, #ffffffaa 100%) var(--led-on-color);
+    border-radius: 5px;
+    box-shadow: inset -8px 0px 8px rgba(255,255,255,0.15),
+    inset 0px -8px 8px rgba(0,0,0,0.15),
+    0 0 0 1px rgba(0,0,0,0.2);
+}
+.time-circuit-set-time .led-indicators .led::after {
+    content: "";
+    position: absolute;
+    top: 2.5px;
+    left: 2.5px;
+    width: 30px;
+    height: 30px;
+    border-radius: 3px;
+    background: linear-gradient(120deg, var(--led-on-color) 10%, #ffffffaa 150%) var(--led-on-color);
+    box-shadow: inset -8px 0px 8px rgba(255,255,255,0.15),
+    inset 1.5px 1.5px 0px -1px rgba(255,255,255,0.2),
+    inset 0px 15px 2px rgba(255,255,255,0.2);
+    backdrop-filter: saturate(200%) brightness(1.2);
+}
+.time-circuit-set-time .led-indicators .led-on {
+    box-shadow: inset -8px 0px 8px rgba(255,255,255,0.15),
+    inset 0px -8px 8px rgba(0,0,0,0.15),
+    0 0 0 1px rgba(0,0,0,0.2),
+    0 0 30px var(--led-on-color);
+    filter: brightness(1.2);
+}
+.time-circuit-set-time .led-indicators .set {
+    --led-on-color: #ccc;
+}
+.time-circuit-set-time .led-indicators .set-time {
+    --led-on-color: #ccc;
+    border: none;
+    cursor: pointer;
+}
+.time-circuit-set-time .led-indicators .set-time:active {
+    width: 39px;
+    height: 39px;
+    transform: translate(1px, 1px);
+    --led-on-color: #eee;
+}
+.time-circuit-set-time .keyboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 10px;
+}
+.time-circuit-set-time .keyboard .key {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #fff, #ccb);
+    border: none;
+    border-radius: 4px;
+    box-shadow: inset -8px 0px 8px rgba(255,255,255,0.15),
+    inset 0px -8px 8px rgba(0,0,0,0.15),
+    0 0 0 1px rgba(0,0,0,0.2);
+    transition: all 50ms ease-out;
+}
+.time-circuit-set-time .keyboard .key::before {
+    content: attr(data-text);
+    position: absolute;
+    line-height: 40px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: rgba(0,0,0,0.5);
+    text-shadow: 1px 1px 0px #fff;
+    box-shadow: inset 1px 1px 0px rgba(255,255,255,0.6);
+    background: linear-gradient(135deg, #ccb, #fff);
+    width: 40px; 
+    height: 40px;
+    top: 2px;
+    left: 2px;
+    border-radius: 4px;
+    z-index: 0;
+}
+.time-circuit-set-time .keyboard .key:nth-last-child(1) {
+    grid-column: 2;
+}
+    
+.time-circuit-set-time .keyboard .key:hover {
+    cursor: pointer;
+}
+.time-circuit-set-time .keyboard .key:active {
+    cursor: pointer;
+    width: 46px;
+    height: 46px;
+    background: linear-gradient(135deg, #fff, #eec);
+    transform: translate(4px, 4px);
+}
